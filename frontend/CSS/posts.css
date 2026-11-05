@@ -1,0 +1,104 @@
+/* ==========================================
+   VISTA: Posts Feed (posts.css)
+   ========================================== */
+
+.blog-container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.post-card {
+    min-height: 160px;
+    border: 2px solid #141414;
+    background: #222222;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: inset 0 -5px 0 0 #1d1d1d;
+}
+
+.post-title {
+    font-family: var(--font-title);
+    font-size: 18px;
+    color: #ffffff;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.post-date {
+    font-family: var(--font-date);
+    font-size: 13px;
+    color: var(--color-text-muted);
+    margin-bottom: 12px;
+}
+
+.tag-list {
+    margin-bottom: 14px;
+}
+
+.post-description {
+    font-family: var(--font-text);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-light);
+}
+
+/* Paginación */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 35px;
+}
+
+.page-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    background: #3D3938;
+    border: 2px solid #141414;
+    color: #ffffff;
+    font-family: var(--font-text-bold);
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 -3px 0 0 #242425;
+    user-select: none;
+}
+
+.page-btn:hover:not(:disabled) {
+    background: #4e4a49;
+}
+
+.page-btn.active {
+    background: #e2e2e2;
+    color: #141414;
+    box-shadow: inset 0 -3px 0 0 #a2a3a6;
+}
+
+.page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-ellipsis {
+    color: #ffffff;
+    font-family: var(--font-text-bold);
+    padding: 0 4px;
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devlog - Redactar Post</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/draft.css">
+    <!-- 🔛 APIs -->
+    <script src="../JS/APIs/cmd-api.js" defer></script>
+    <!-- 📄 JS -->
+    <script src="../JS/script.js" defer></script>
+    <script src="../JS/draft.js" defer></script>
+</head>
+<body>
+
+    <!-- Header Principal -->
+    <header class="main-header">
+        <div class="brand" id="brand-version">Devlog v1.0</div>
+        <!--
+        <nav class="main-nav">
+            <a href="../index.html">LANDING PAGE</a>
+        </nav>
+        -->
+        <div class="header-actions">
+            <a href="mailto:malcantara.241107@gmail.com" class="header-icon">
+                <img src="../Media/Img/icons/icon.gmail-pixel.png" alt="Contacto">
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="draft-container">
+        
+        <div class="actions-bar">
+            <a href="posts.html" class="btn-clear" id="btn-regresar">
+                &lt; Regresar
+            </a>
+        </div>
+
+        <div class="page-header">
+                <img src="../Media/Img/icons/icon.edit-white(pixel).png" alt="Redactar">
+                <h1 class="page-title">
+                    REDACTAR NUEVO POST
+                </h1>
+        </div>
+        
+
+        <form id="draft-form" onsubmit="return false;">
+            
+            <!-- Campo Título -->
+            <div class="form-group">
+                <label for="post-title" class="form-label">Título</label>
+                <input type="text" id="post-title" class="form-input" maxlength="64" placeholder="Ingresa el título...">
+                <p class="form-help">Con este dato se mostrará el post en la página principal.</p>
+            </div>
+
+            <!-- Grid para Descripción y Tags -->
+            <div class="form-row">
+                <!-- Campo Descripción -->
+                <div class="form-group col-desc">
+                    <label for="post-description" class="form-label">Descripción</label>
+                    <textarea id="post-description" class="form-textarea desc-textarea" maxlength="128" placeholder="Escribe una breve descripción..."></textarea>
+                    <p class="form-help">Muestra desde la página principal una descripción corta sobre de qué trata el post. Se muestra en la tarjeta.</p>
+                </div>
+
+                <!-- Campo Tags -->
+                <div class="form-group col-tags">
+                    <label class="form-label">Tags</label>
+                    <div class="tag-input-wrapper">
+                        <input type="text" id="tag-input" class="form-input tag-field" placeholder="Tag...">
+                        <button type="button" id="btn-add-tag" class="btn-add">+</button>
+                    </div>
+                    <p class="form-help">Añade una tag para identificar el tema del post.</p>
+
+                    <!-- Lista donde se agregan los tags -->
+                    <div id="tags-list-container" class="tags-display-box"></div>
+                </div>
+            </div>
+
+            <!-- Campo Contenido -->
+            <div class="form-group">
+                <label for="post-content" class="form-label">Contenido del Post</label>
+                <textarea id="post-content" class="form-textarea content-textarea" placeholder="Redacta aquí lo que quieres compartir..."></textarea>
+                <p class="form-help">Redacta aquí lo que quieres compartir.</p>
+            </div>
+
+            <!-- Botón Publicar y Mensaje de Error -->
+            <div class="publish-section">
+                <button type="button" id="btn-publicar" class="btn-publish">Publicar</button>
+                <p id="error-message" class="error-text"></p>
+            </div>
+
+        </form>
+    </main>
+
+    
+</body>
+</html>

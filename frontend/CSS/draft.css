@@ -1,0 +1,145 @@
+/* ==========================================
+   VISTA: Redacción de Borrador (draft.css)
+   ========================================== */
+
+.draft-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.actions-bar {
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-label {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 16px;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    background-color: #2b2b2b;
+    border: 2px solid #101010;
+    color: #ffffff;
+    font-family: var(--font-text);
+    font-size: 14px;
+    padding: 10px 12px;
+    outline: none;
+}
+
+.form-input:focus, .form-textarea:focus {
+    border-color: #555555;
+}
+
+.form-textarea {
+    resize: none;
+    overflow-y: auto;
+}
+
+.desc-textarea { height: 180px; }
+.content-textarea { height: 220px; }
+
+.form-help {
+    font-size: 11px;
+    color: #888888;
+    margin-top: 6px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 24px;
+}
+
+.tag-input-wrapper {
+    display: flex;
+    gap: 0;
+}
+
+.tag-field { border-right: none; }
+
+.btn-add {
+    width: 42px;
+    height: 40px;
+    background: #dcdde0;
+    border: 2px solid #101010;
+    font-family: var(--font-title);
+    font-size: 20px;
+    color: #141414;
+    cursor: pointer;
+    box-shadow: inset 0 -3px 0 0 #a2a3a6;
+}
+
+.btn-add:hover { background: #ffffff; }
+
+.tags-display-box {
+    margin-top: 14px;
+    background: #2b2b2b;
+    border: 2px solid #101010;
+    min-height: 140px;
+    max-height: 140px;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tag-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #dcdde0;
+    color: #141414;
+    padding: 6px 10px;
+    border: 1px solid #101010;
+    font-family: var(--font-text);
+    font-size: 12px;
+    box-shadow: inset 0 -2px 0 0 #a2a3a6;
+}
+
+.tag-item .btn-remove-tag {
+    background: none;
+    border: none;
+    font-family: var(--font-title);
+    font-size: 14px;
+    color: #141414;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.tag-item .btn-remove-tag:hover { color: #ff4444; }
+
+.publish-section { margin-top: 10px; }
+
+.btn-publish {
+    display: block;
+    width: 220px;
+    padding: 12px;
+    background: #dcdde0;
+    border: 2px solid #101010;
+    color: #141414;
+    font-family: var(--font-text-bold);
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: inset 0 -4px 0 0 #a2a3a6;
+    text-align: center;
+}
+
+.btn-publish:hover { background: #ffffff; }
+
+.error-text {
+    margin-top: 10px;
+    color: #ff5555;
+    font-family: var(--font-text-bold);
+    font-size: 12px;
+    min-height: 16px;
+}

@@ -1,0 +1,268 @@
+/* ==========================================================================
+   DEVLOG CMS — ESTILOS BASE Y GLOBALES (style.css)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. REGISTRO DE FUENTES DE MINECRAFT
+   -------------------------------------------------------------------------- */
+@font-face {
+    font-family: 'MinecraftTen';
+    src: url('../Media/Fuentes/MinecraftTen.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MinecraftFive';
+    src: url('../Media/Fuentes/MinecraftFive.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MinecraftRegular';
+    src: url('../Media/Fuentes/MinecraftRegular.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Minecraft-Bold';
+    src: url('../Media/Fuentes/MinecraftBold.otf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Minecraft-Italic';
+    src: url('../Media/Fuentes/MinecraftItalic.otf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Minecraft-BoldItalic';
+    src: url('../Media/Fuentes/MinecraftBoldItalic.otf') format('truetype');
+    font-weight: bold;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'MinecraftEleven';
+    src: url('../Media/Fuentes/MinecraftEleven.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MinecraftFive-Bold';
+    src: url('../Media/Fuentes/MinecraftFiveBold.otf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+/* --------------------------------------------------------------------------
+   2. VARIABLES GLOBALES (:root)
+   -------------------------------------------------------------------------- */
+:root {
+    --font-title: 'MinecraftTen', sans-serif;
+    --font-subtitle: 'Minecraft-Bold', sans-serif;
+    --font-date: 'MinecraftFive', monospace;
+    --font-text: 'MinecraftRegular', monospace, sans-serif;
+    --font-text-bold: 'Minecraft-Bold', monospace, sans-serif;
+
+    --color-bg: #141414;
+    --color-panel: #2b2b2b;
+    --color-card-dark: #222222;
+    --color-text-light: #e2e2e2;
+    --color-text-dark: #111111;
+    --color-text-muted: #a0a0a0;
+    --color-accent: #ffffff;
+    --color-border: #141414;
+    --color-blue-highlight: #aceafe;
+
+    --size-title: clamp(15px, 2vw, 30px);
+    --size-subtitle: clamp(11px, 1vw, 15px);
+    --size-section: clamp(15px, 2vw, 28px);
+    --size-text: 15px;
+
+    --content-width: 1050px;
+}
+
+/* --------------------------------------------------------------------------
+   3. RESET & ESTILOS BASE
+   -------------------------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text-light);
+    font-family: var(--font-text);
+    font-size: var(--size-text);
+    padding-top: 80px;
+    padding-bottom: 60px;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button, a {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. HEADER GLOBAL
+   -------------------------------------------------------------------------- */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background-color: rgba(43, 43, 43, 0.88);
+    border-bottom: 3px solid #1a1a1a;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    backdrop-filter: blur(3px);
+}
+
+.brand {
+    font-family: var(--font-title);
+    font-size: 16px;
+    white-space: nowrap;
+    color: #ffffff;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 2.5vw, 32px);
+}
+
+.main-nav a {
+    font-family: var(--font-text);
+    font-size: 12px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.main-nav a:hover {
+    color: var(--color-accent);
+    transform: translateY(-1px);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    min-width: 28px;
+    justify-content: flex-end;
+}
+
+.header-icon img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* --------------------------------------------------------------------------
+   5. COMPONENTES COMPARTIDOS (Botones, Tags y Títulos)
+   -------------------------------------------------------------------------- */
+.page-header {
+    display: flex;
+    justify-content: center; /* Los mantiene juntos y centrados (puedes usar 'flex-start' si los quieres a la izquierda) */
+    align-items: center;     /* Los alinea verticalmente de forma perfecta */
+    gap: 12px;               /* Espacio controlado entre la imagen y el texto */
+    margin-bottom: 30px;     /* El margen general se lo damos al contenedor, no al título suelto */
+}
+
+.page-title {
+    font-family: var(--font-title);
+    font-size: 26px;
+    color: #ffffff;
+    letter-spacing: 1px;
+    margin-bottom: 0;        /* Quitamos el margen individual para que no descuadre */
+}
+
+/* Opcional: para asegurar que la imagen mantenga su tamaño de píxel art */
+.page-header img {
+    width: 24px;
+    height: 24px;
+    image-rendering: pixelated;
+}
+
+.actions-bar {
+    margin-bottom: 24px;
+}
+
+/* Botón Claro Común */
+.btn-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #dcdde0;
+    border: 2px solid #141414;
+    color: #141414;
+    font-family: var(--font-text);
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: inset 0 -3px 0 0 #a2a3a6;
+    transition: background 0.1s ease, transform 0.1s ease;
+}
+
+.btn-clear:hover {
+    background: #ffffff;
+    transform: translateY(-1px);
+}
+
+.btn-clear:active {
+    box-shadow: inset 0 2px 0 0 #a2a3a6;
+    transform: translateY(1px);
+}
+
+.btn-icon {
+    width: 14px;
+    height: 14px;
+    image-rendering: pixelated;
+}
+
+/* Etiquetas (Tags) Comunes */
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    padding: 3px 8px;
+    border: 1px solid #1E1E1F;
+    background: #3D3938;
+    font-family: var(--font-text-bold);
+    font-size: 12px;
+    color: var(--color-text-light);
+    text-transform: lowercase;
+}

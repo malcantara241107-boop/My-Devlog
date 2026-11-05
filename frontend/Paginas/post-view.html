@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devlog - Ver Post</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/post-view.css">
+    <!-- 🔛 APIs -->
+    <script src="../JS/APIs/cmd-api.js" defer></script>
+    <!-- 📄 JS -->
+    <script src="../JS/script.js" defer></script>
+    <script src="../JS/post-view.js" defer></script>
+</head>
+<body>
+
+    <!-- Header Principal -->
+    <header class="main-header">
+        <div class="brand" id="brand-version">Devlog vN/A</div>
+        <nav class="main-nav">
+            <a style="color: var(--color-blue-highlight);" href="../index.html">LANDING PAGE</a>
+        </nav>
+        <div class="header-actions">
+            <a href="mailto:malcantara.241107@gmail.com" class="header-icon">
+                <img src="../Media/Img/icons/icon.gmail-pixel.png" alt="Contacto">
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal de la Vista del Post -->
+    <main class="view-container">
+        
+        <!-- Barra superior con botones de Regresar y Borrar -->
+        <div class="actions-bar">
+            <a href="posts.html" class="btn-clear">&lt; Regresar</a>
+            <button id="btn-open-delete" class="btn-delete">
+                Borrar Post 
+                <img src="../Media/Img/icons/icon.trash-gray(pixel).png" alt="Eliminar" class="btn-icon-trash">
+            </button>
+        </div>
+
+        <!-- Contenido Dinámico del Post -->
+        <article class="post-full-content">
+            <p id="view-date" class="view-date"></p>
+            <h1 id="view-title" class="view-title">CARGANDO...</h1>
+            
+            <section class="section-block">
+                <h3 class="section-heading">Descripción</h3>
+                <p id="view-description" class="view-desc-text"></p>
+            </section>
+
+            <div id="view-tags" class="tag-list"></div>
+
+            <div class="content-scroll-box">
+                <p id="view-body" class="view-body-text"></p>
+            </div>
+        </article>
+    </main>
+
+    <!-- Modal de Confirmación de Eliminación -->
+    <div id="delete-modal" class="modal-overlay">
+        <div class="modal-box">
+            <button id="modal-close" class="modal-close-btn">&times;</button>
+            <h2 class="modal-title">¿DESEAS ELIMINAR ESTE POST?</h2>
+            <p class="modal-subtitle">Esta acción es PERMANENTE y no se puede deshacer!</p>
+            
+            <div class="modal-actions">
+                <button id="modal-no" class="modal-btn btn-no">NO</button>
+                <button id="modal-yes" class="modal-btn btn-yes">SI</button>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+</html>
