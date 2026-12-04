@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../Media/Img/icons/icon.openBook(pixel).png">
     <title>Devlog - Posts</title>
     <link rel="stylesheet" href="../CSS/style.css">
     <link rel="stylesheet" href="../CSS/posts.css">
@@ -19,6 +20,9 @@
         <div class="brand" id="brand-version">Devlog vN/A</div>
         <nav class="main-nav">
             <a style="color: var(--color-blue-highlight);"href="../index.html">LANDING PAGE</a>
+            <a href="login.html" id="nav-login">LOGIN</a>
+            <a href="signin.html" id="nav-signin">SIGN IN</a>
+            <button type="button" id="btn-logout" class="btn-red" style="display:none; padding:4px 10px; font-size:12px;">Salir</button>
         </nav>
         <div class="header-actions">
             <a href="mailto:malcantara.241107@gmail.com" class="header-icon">
@@ -37,11 +41,38 @@
 
         <!-- Acciones principales -->
         <div class="actions-bar">
-            <!-- En posts.html dentro de div.actions-bar -->
             <a href="draft.html" class="btn-clear" id="btn-redactar">
                 <img src="../Media/Img/icons/icon.edit-black(pixel).png" alt="Editar" class="btn-icon">
                 Redactar
             </a>
+
+            <div class="filter-controls">
+                <div class="combobox-container" id="filter-combobox">
+                    <div class="combobox-field-group">
+                        <button type="button" class="combo-arrow-btn" id="combo-toggle-btn" aria-label="Desplegar filtros">
+                            <span class="arrow-icon">&lt;</span>
+                        </button>
+                        <div class="txt-field" id="combo-selected-box">
+                            <span class="txt-field-label" id="combo-selected-label">Más reciente</span>
+                        </div>
+                    </div>
+
+                    <!-- Menú Desplegable Horizontal (en un mismo renglón) -->
+                    <div class="combobox-dropdown hidden" id="combo-dropdown">
+                        <div class="combobox-option active" data-value="recent">Más reciente</div>
+                        <div class="combobox-option" data-value="oldest">Más antiguo</div>
+                        <div class="combobox-option" data-value="tags">Tags</div>
+                        <div class="combobox-option" data-value="title">Título</div>
+                    </div>
+                </div>
+
+                <input
+                    type="text"
+                    id="tag-filter-input"
+                    class="txt-field txt-field-input hidden"
+                    placeholder="Ej: kotlin..."
+                >
+            </div>
         </div>
 
         <!-- Contenedor donde JS inserta las tarjetas -->

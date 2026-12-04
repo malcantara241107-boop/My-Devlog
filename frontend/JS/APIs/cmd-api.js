@@ -1,24 +1,15 @@
-// Definimos la URL base de tu backend en Node.js
 const API_BASE_URL = 'http://localhost:3000/api/v1';
 
 const DevlogAPI = {
-    /**
-     * Formatea una versión tipo "1.0.0" a "1.0" si el último dígito es 0.
-     */
     formatearVersion(versionStr) {
         if (!versionStr) return "1.0";
-        const partes = versionStr.split('.');
-        
-        // Si tiene 3 partes y la última es "0" (ej: "1.0.0"), omitimos el último dígito
+        const partes = String(versionStr).split('.');
         if (partes.length === 3 && partes[2] === '0') {
             return `${partes[0]}.${partes[1]}`;
         }
         return versionStr;
     },
 
-    /**
-     * Obtiene la versión actual desde el backend
-     */
     async obtenerVersionApp() {
         try {
             const response = await fetch(`${API_BASE_URL}/version`);
@@ -27,17 +18,70 @@ const DevlogAPI = {
             return this.formatearVersion(data.version);
         } catch (error) {
             console.error("No se pudo obtener la versión:", error);
-            return "N/A"; // Valor por defecto si falla
+            return "N/A";
         }
     },
 
-    /**
-     * GET /api/v1/posts?page=X&limit=Y
-     * Obtiene el listado de posts paginado
-     */
-    async getPosts(page = 1, limit = 5) {
+    saveSession(authData) {
+        if (authData?.token) localStorage.setItem('devlog_token', authData.token);
+        if (authData?.user) localStorage.setItem('devlog_user', JSON.stringify(authData.user));
+    },
+
+    clearSession() {
+        localStorage.removeItem('devlog_token');
+        localStorage.removeItem('devlog_user');
+    },
+
+    getToken() {
+        return localStorage.getItem('devlog_token');
+    },
+
+    getUser() {
         try {
-            const response = await fetch(`${API_BASE_URL}/posts?page=${page}&limit=${limit}`);
+            return JSON.parse(localStorage.getItem('devlog_user') || 'null');
+        } catch {
+            return null;
+        }
+    },
+
+    isAdmin() {
+        const user = this.getUser();
+        return Boolean(user && user.role === 'administrador' && this.getToken());
+    },
+
+    async register({ email, username, password, confirmPassword }) {
+        const response = await fetch(`${API_BASE_URL}/auth/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, username, password, confirmPassword })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Error al registrar cuenta.');
+        return data;
+    },
+
+    async login({ email, password }) {
+        const response = await fetch(`${API_BASE_URL}/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Error al iniciar sesión.');
+        this.saveSession(data);
+        return data;
+    },
+
+    async getPosts(page = 1, limit = 5, sort = 'recent', tag = '', title = '') {
+        try {
+            const params = new URLSearchParams({
+                page: String(page),
+                limit: String(limit),
+                sort,
+                tag: tag || '',
+                title: title || ''
+            });
+            const response = await fetch(`${API_BASE_URL}/posts?${params.toString()}`);
             if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
             return await response.json();
         } catch (error) {
@@ -46,10 +90,6 @@ const DevlogAPI = {
         }
     },
 
-    /**
-     * GET /api/v1/posts/:id
-     * Obtiene el detalle de un post específico
-     */
     async getPostById(id) {
         try {
             const response = await fetch(`${API_BASE_URL}/posts/${id}`);
@@ -61,40 +101,43 @@ const DevlogAPI = {
         }
     },
 
-    /**
-     * POST /api/v1/posts
-     * Crea un nuevo post
-     */
-    async createPost(postData) {
+    async incrementPostView(id) {
         try {
-            const response = await fetch(`${API_BASE_URL}/posts`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(postData)
+            const response = await fetch(`${API_BASE_URL}/posts/${id}/view`, {
+                method: 'POST'
             });
-            const data = await response.json();
-            if (!response.ok) throw new Error(data.message || 'Error al guardar el post');
-            return data;
+            if (!response.ok) return null;
+            return await response.json();
         } catch (error) {
-            console.error("Error al publicar post:", error);
-            throw error;
+            console.error(`Error al sumar vista al post #${id}:`, error);
+            return null;
         }
     },
 
-    /**
-     * DELETE /api/v1/posts/:id
-     * Elimina un post por ID
-     */
+    async createPost(postData) {
+        const token = this.getToken();
+        const response = await fetch(`${API_BASE_URL}/posts`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+            },
+            body: JSON.stringify(postData)
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || data.message || 'Error al guardar el post');
+        return data;
+    },
+
     async deletePost(id) {
-        try {
-            const response = await fetch(`${API_BASE_URL}/posts/${id}`, {
-                method: 'DELETE'
-            });
-            if (response.status === 204 || response.ok) return true;
-            throw new Error(`No se pudo eliminar el post #${id}`);
-        } catch (error) {
-            console.error(`Error al eliminar post #${id}:`, error);
-            return false;
-        }
+        const token = this.getToken();
+        const response = await fetch(`${API_BASE_URL}/posts/${id}`, {
+            method: 'DELETE',
+            headers: {
+                ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+            }
+        });
+        if (response.status === 204 || response.ok) return true;
+        return false;
     }
 };

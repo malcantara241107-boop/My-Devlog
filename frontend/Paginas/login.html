@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../Media/Img/icons/icon.openBook(pixel).png">
+    <title>Devlog - Iniciar Sesión</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/draft.css">
+    <script src="../JS/APIs/cmd-api.js" defer></script>
+    <script src="../JS/script.js" defer></script>
+    <script src="../JS/login.js" defer></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="brand" id="brand-version">Devlog v1.0</div>
+        <nav class="main-nav">
+            <a style="color: var(--color-blue-highlight);" href="../index.html">LANDING PAGE</a>
+            <a href="posts.html">POSTS</a>
+            <a href="signin.html">SIGN IN</a>
+        </nav>
+    </header>
+
+    <main class="draft-container">
+        <h1 class="page-title">INICIAR SESIÓN</h1>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="login-email" class="form-label">Correo electrónico</label>
+                <input type="email" id="login-email" class="form-input" maxlength="48" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password" class="form-label">Contraseña</label>
+                <input type="password" id="login-password" class="form-input" maxlength="16" required>
+            </div>
+            <div class="publish-section">
+                <button type="submit" id="btn-login" class="btn-publish">Entrar</button>
+                <p id="login-error" class="error-text"></p>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

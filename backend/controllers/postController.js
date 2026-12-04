@@ -1,18 +1,16 @@
 const postService = require('../services/postService');
 
 class PostController {
-    // 1. Controlador para listar posts (con soporte para paginación)
     async getPosts(req, res) {
         try {
-            const { page = 1, limit = 5 } = req.query;
-            const result = await postService.getAllPosts(page, limit);
+            const { page = 1, limit = 5, sort = 'recent', tag = '', title = '' } = req.query;
+            const result = await postService.getAllPosts({ page, limit, sort, tag, title });
             return res.status(200).json(result);
         } catch (error) {
             return res.status(500).json({ error: error.message });
         }
     }
 
-    // 2. Controlador para obtener un post específico por su ID
     async getPostById(req, res) {
         try {
             const { id } = req.params;
@@ -23,7 +21,6 @@ class PostController {
         }
     }
 
-    // 3. Controlador para crear un nuevo post
     async createPost(req, res) {
         try {
             const newPost = await postService.createPost(req.body);
@@ -33,7 +30,16 @@ class PostController {
         }
     }
 
-    // 4. Controlador para eliminar un post
+    async incrementViews(req, res) {
+        try {
+            const { id } = req.params;
+            const updated = await postService.incrementViews(id);
+            return res.status(200).json(updated);
+        } catch (error) {
+            return res.status(404).json({ error: error.message });
+        }
+    }
+
     async deletePost(req, res) {
         try {
             const { id } = req.params;

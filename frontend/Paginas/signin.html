@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../Media/Img/icons/icon.openBook(pixel).png">
+    <title>Devlog - Crear Cuenta</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/draft.css">
+    <script src="../JS/APIs/cmd-api.js" defer></script>
+    <script src="../JS/script.js" defer></script>
+    <script src="../JS/signin.js" defer></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="brand" id="brand-version">Devlog v1.0</div>
+        <nav class="main-nav">
+            <a style="color: var(--color-blue-highlight);" href="../index.html">LANDING PAGE</a>
+            <a href="posts.html">POSTS</a>
+            <a href="login.html">LOGIN</a>
+        </nav>
+    </header>
+
+    <main class="draft-container">
+        <h1 class="page-title">CREAR CUENTA</h1>
+        <form id="signin-form">
+            <div class="form-group">
+                <label for="signin-email" class="form-label">Correo electrónico</label>
+                <input type="email" id="signin-email" class="form-input" maxlength="48" required>
+            </div>
+            <div class="form-group">
+                <label for="signin-username" class="form-label">Nombre de usuario</label>
+                <input type="text" id="signin-username" class="form-input" maxlength="32" required>
+            </div>
+            <div class="form-group">
+                <label for="signin-password" class="form-label">Contraseña</label>
+                <input type="password" id="signin-password" class="form-input" maxlength="16" required>
+            </div>
+            <div class="form-group">
+                <label for="signin-confirm" class="form-label">Confirmar contraseña</label>
+                <input type="password" id="signin-confirm" class="form-input" maxlength="16" required>
+            </div>
+            <div class="publish-section">
+                <button type="submit" id="btn-signin" class="btn-publish">Registrarse</button>
+                <p id="signin-error" class="error-text"></p>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,10 +1,8 @@
 // post-view.js (Versión conectada al Backend de Node.js / MySQL mediante cmd-api.js)
 
-// Obtener el ID del post desde los parámetros de la URL (ej: post-view.html?id=3)
 const urlParams = new URLSearchParams(window.location.search);
 const postId = parseInt(urlParams.get("id"));
 
-// Elementos del DOM
 const dateEl = document.getElementById("view-date");
 const titleEl = document.getElementById("view-title");
 const descEl = document.getElementById("view-description");
@@ -19,14 +17,20 @@ const modalYes = document.getElementById("modal-yes");
 
 let currentPost = null;
 
-// Cargar información del post al iniciar la vista desde la base de datos
+function actualizarPermisosVista() {
+    if (btnOpenDelete) {
+        btnOpenDelete.style.display = DevlogAPI.isAdmin() ? "inline-flex" : "none";
+    }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
+    actualizarPermisosVista();
+
     if (!postId || isNaN(postId)) {
         mostrarPostNoEncontrado();
         return;
     }
 
-    // Llamada a la API del backend para obtener el detalle por ID
     const postData = await DevlogAPI.getPostById(postId);
 
     if (!postData) {
@@ -36,16 +40,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     currentPost = postData;
 
-    // Rellenar datos en la interfaz
-    dateEl.textContent = currentPost.date;
+    const viewsCount = currentPost.views ?? 0;
+    dateEl.textContent = `${currentPost.date} • ${viewsCount} vistas`;
     titleEl.textContent = currentPost.title;
     descEl.textContent = currentPost.description;
     bodyEl.textContent = currentPost.content;
 
-    // Renderizar tags (Manejo seguro si vienen como array o string separado por comas)
     tagsEl.innerHTML = "";
-    const tagsArray = Array.isArray(currentPost.tags) 
-        ? currentPost.tags 
+    const tagsArray = Array.isArray(currentPost.tags)
+        ? currentPost.tags
         : (currentPost.tags ? currentPost.tags.split(',') : []);
 
     if (tagsArray.length > 0) {
@@ -66,9 +69,9 @@ function mostrarPostNoEncontrado() {
     if (btnOpenDelete) btnOpenDelete.style.display = "none";
 }
 
-// Lógica del Modal de Eliminación
 if (btnOpenDelete) {
     btnOpenDelete.addEventListener("click", () => {
+        if (!DevlogAPI.isAdmin()) return;
         deleteModal.classList.add("active");
     });
 }
@@ -82,7 +85,6 @@ function closeModal() {
 if (modalClose) modalClose.addEventListener("click", closeModal);
 if (modalNo) modalNo.addEventListener("click", closeModal);
 
-// Cerrar modal haciendo clic fuera de la caja
 if (deleteModal) {
     deleteModal.addEventListener("click", (e) => {
         if (e.target === deleteModal) {
@@ -91,10 +93,9 @@ if (deleteModal) {
     });
 }
 
-// Confirmar borrado permanente enviando la petición DELETE al Backend
 if (modalYes) {
     modalYes.addEventListener("click", async () => {
-        if (!currentPost) return;
+        if (!currentPost || !DevlogAPI.isAdmin()) return;
 
         try {
             modalYes.disabled = true;
@@ -103,10 +104,9 @@ if (modalYes) {
             const eliminado = await DevlogAPI.deletePost(currentPost.id);
 
             if (eliminado) {
-                // Redirigir a la lista de posts principal tras el éxito
                 window.location.href = "posts.html";
             } else {
-                alert("No se pudo eliminar el post del servidor.");
+                alert("No se pudo eliminar el post del servidor (verifica tu sesión de administrador).");
                 modalYes.disabled = false;
                 modalYes.textContent = "SI";
                 closeModal();

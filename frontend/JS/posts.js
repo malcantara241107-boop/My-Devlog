@@ -1,32 +1,137 @@
-// posts.js (Versión conectada al Backend de Node.js / MySQL)
-
 let currentPage = 1;
+let currentFilterValue = "recent";
+
 const postsContainer = document.getElementById("posts-list");
 const paginationContainer = document.getElementById("pagination");
+const btnRedactar = document.getElementById("btn-redactar");
+const btnLogout = document.getElementById("btn-logout");
 
-/**
- * Función principal para cargar y renderizar los posts desde el Backend
- */
+const comboboxContainer = document.getElementById("filter-combobox");
+const comboToggleBtn = document.getElementById("combo-toggle-btn");
+const comboSelectedBox = document.getElementById("combo-selected-box");
+const comboSelectedLabel = document.getElementById("combo-selected-label");
+const comboDropdown = document.getElementById("combo-dropdown");
+const comboOptions = document.querySelectorAll(".combobox-option");
+const tagFilterInput = document.getElementById("tag-filter-input");
+
+function actualizarVisibilidadPorRol() {
+    const isAdmin = DevlogAPI.isAdmin();
+    if (btnRedactar) {
+        btnRedactar.style.display = isAdmin ? "inline-flex" : "none";
+    }
+
+    const user = DevlogAPI.getUser();
+    if (btnLogout) {
+        btnLogout.style.display = user ? "inline-flex" : "none";
+        btnLogout.onclick = () => {
+            DevlogAPI.clearSession();
+            window.location.reload();
+        };
+    }
+}
+
+function toggleCombobox(forceClose = false) {
+    if (!comboDropdown || !comboboxContainer) return;
+    if (forceClose) {
+        comboDropdown.classList.add("hidden");
+        comboboxContainer.classList.remove("open");
+        return;
+    }
+    const isHidden = comboDropdown.classList.toggle("hidden");
+    comboboxContainer.classList.toggle("open", !isHidden);
+}
+
+if (comboToggleBtn) {
+    comboToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleCombobox();
+    });
+}
+
+if (comboSelectedBox) {
+    comboSelectedBox.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleCombobox();
+    });
+}
+
+comboOptions.forEach(option => {
+    option.addEventListener("click", () => {
+        const value = option.dataset.value;
+        currentFilterValue = value;
+
+        comboOptions.forEach(opt => opt.classList.remove("active"));
+        option.classList.add("active");
+
+        if (comboSelectedLabel) {
+            comboSelectedLabel.textContent = option.textContent.trim();
+        }
+
+        if (tagFilterInput) {
+            if (value === "tags" || value === "title") {
+                tagFilterInput.classList.remove("hidden");
+                tagFilterInput.value = "";
+                tagFilterInput.placeholder = value === "tags" ? "Ej: kot..." : "Buscar título...";
+                tagFilterInput.focus();
+            } else {
+                tagFilterInput.classList.add("hidden");
+                tagFilterInput.value = "";
+            }
+        }
+
+        toggleCombobox(true);
+        cargarYRenderizarPosts(1);
+    });
+});
+
+document.addEventListener("click", (e) => {
+    if (comboboxContainer && !comboboxContainer.contains(e.target)) {
+        toggleCombobox(true);
+    }
+});
+
+function getCurrentFilterParams() {
+    const queryText = tagFilterInput ? tagFilterInput.value.trim() : "";
+
+    if (currentFilterValue === "oldest") {
+        return { sort: "oldest", tag: "", title: "" };
+    }
+    if (currentFilterValue === "tags") {
+        return { sort: "recent", tag: queryText, title: "" };
+    }
+    if (currentFilterValue === "title") {
+        return { sort: "recent", tag: "", title: queryText };
+    }
+    return { sort: "recent", tag: "", title: "" };
+}
+
+if (tagFilterInput) {
+    tagFilterInput.addEventListener("input", () => {
+        cargarYRenderizarPosts(1);
+    });
+}
+
 async function cargarYRenderizarPosts(page = 1) {
     if (!postsContainer) return;
 
-    // Llamamos a la API centralizada (obtiene de la base de datos)
-    const data = await DevlogAPI.getPosts(page, 5); // 5 posts por página por defecto
+    const { sort, tag, title } = getCurrentFilterParams();
+    const data = await DevlogAPI.getPosts(page, 5, sort, tag, title);
 
     if (!data || !data.posts) {
         postsContainer.innerHTML = "<p class='error-msg'>No se pudieron cargar las publicaciones del servidor.</p>";
         return;
     }
 
+    currentPage = data.page || page;
     renderPosts(data.posts);
-    renderPagination(data.page, data.total_pages);
+    renderPagination(currentPage, data.total_pages || 1);
 }
 
 function renderPosts(postsToDisplay) {
     postsContainer.innerHTML = "";
-    
+
     if (postsToDisplay.length === 0) {
-        postsContainer.innerHTML = "<p>No hay publicaciones registradas todavía.</p>";
+        postsContainer.innerHTML = "<p>No hay publicaciones que coincidan.</p>";
         return;
     }
 
@@ -34,25 +139,25 @@ function renderPosts(postsToDisplay) {
         const card = document.createElement("article");
         card.className = "post-card";
         card.style.cursor = "pointer";
-        
-        // Manejo seguro de tags (vienen como arreglo o string desde la BD)
-        const tagsArray = Array.isArray(post.tags) 
-            ? post.tags 
+
+        const tagsArray = Array.isArray(post.tags)
+            ? post.tags
             : (post.tags ? post.tags.split(',') : []);
 
         const tagsHTML = tagsArray.map(tag => `<span class="tag">${tag.trim()}</span>`).join("");
-        
+        const viewsCount = post.views ?? 0;
+
         card.innerHTML = `
             <div>
                 <h2 class="post-title">${post.title}</h2>
-                <p class="post-date">${post.date}</p>
+                <p class="post-date">${post.date} • ${viewsCount} vistas</p>
                 <div class="tag-list">${tagsHTML}</div>
             </div>
             <p class="post-description">${post.description}</p>
         `;
 
-        // Redirección a la vista detallada pasando el id real de MySQL
-        card.addEventListener("click", () => {
+        card.addEventListener("click", async () => {
+            await DevlogAPI.incrementPostView(post.id);
             window.location.href = `post-view.html?id=${post.id}`;
         });
 
@@ -63,10 +168,8 @@ function renderPosts(postsToDisplay) {
 function renderPagination(current, totalPages) {
     if (!paginationContainer) return;
     paginationContainer.innerHTML = "";
-
     if (totalPages <= 1) return;
 
-    // Botón Anterior
     const prevBtn = document.createElement("button");
     prevBtn.className = "page-btn";
     prevBtn.textContent = "<";
@@ -74,24 +177,14 @@ function renderPagination(current, totalPages) {
     prevBtn.addEventListener("click", () => cambiarPagina(current - 1));
     paginationContainer.appendChild(prevBtn);
 
-    const pageNumbers = getPageNumbers(current, totalPages);
-    
-    pageNumbers.forEach(item => {
-        if (item === "...") {
-            const ellipsis = document.createElement("span");
-            ellipsis.className = "pagination-ellipsis";
-            ellipsis.textContent = "...";
-            paginationContainer.appendChild(ellipsis);
-        } else {
-            const btn = document.createElement("button");
-            btn.className = `page-btn ${item === current ? 'active' : ''}`;
-            btn.textContent = item;
-            btn.addEventListener("click", () => cambiarPagina(item));
-            paginationContainer.appendChild(btn);
-        }
-    });
+    for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.className = `page-btn ${i === current ? 'active' : ''}`;
+        btn.textContent = i;
+        btn.addEventListener("click", () => cambiarPagina(i));
+        paginationContainer.appendChild(btn);
+    }
 
-    // Botón Siguiente
     const nextBtn = document.createElement("button");
     nextBtn.className = "page-btn";
     nextBtn.textContent = ">";
@@ -100,26 +193,12 @@ function renderPagination(current, totalPages) {
     paginationContainer.appendChild(nextBtn);
 }
 
-function getPageNumbers(current, total) {
-    if (total <= 7) {
-        return Array.from({ length: total }, (_, i) => i + 1);
-    }
-    if (current <= 3) {
-        return [1, 2, 3, "...", total];
-    }
-    if (current >= total - 2) {
-        return [1, "...", total - 2, total - 1, total];
-    }
-    return [1, "...", current - 1, current, current + 1, "...", total];
-}
-
 function cambiarPagina(newPage) {
-    currentPage = newPage;
-    cargarYRenderizarPosts(currentPage);
+    cargarYRenderizarPosts(newPage);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Inicializar al cargar el DOM de posts.html
 document.addEventListener("DOMContentLoaded", () => {
-    cargarYRenderizarPosts(currentPage);
+    actualizarVisibilidadPorRol();
+    cargarYRenderizarPosts(1);
 });
