@@ -1,4 +1,5 @@
-const API_BASE_URL = 'http://localhost:3000/api/v1';
+const API_ORIGIN = 'http://localhost:3000';
+const API_BASE_URL = `${API_ORIGIN}/api/v1`;
 
 const DevlogAPI = {
     formatearVersion(versionStr) {
@@ -8,6 +9,16 @@ const DevlogAPI = {
             return `${partes[0]}.${partes[1]}`;
         }
         return versionStr;
+    },
+
+    resolveAssetUrl(assetPath) {
+        if (!assetPath) return '';
+        const clean = String(assetPath).trim();
+        if (/^(https?:\/\/|mailto:|data:)/i.test(clean)) return clean;
+        if (clean.startsWith('/uploads/') || clean.startsWith('uploads/')) {
+            return `${API_ORIGIN}/${clean.replace(/^\/+/, '')}`;
+        }
+        return clean;
     },
 
     async obtenerVersionApp() {
@@ -49,29 +60,46 @@ const DevlogAPI = {
         return Boolean(user && user.role === 'administrador' && this.getToken());
     },
 
-    async register({ email, username, password, confirmPassword }) {
-        const response = await fetch(`${API_BASE_URL}/auth/register`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, username, password, confirmPassword })
+    async _request(endpoint, { method = 'GET', body = null, isFormData = false } = {}) {
+        const token = this.getToken();
+        const headers = {};
+        if (token) {
+            headers['Authorization'] = `Bearer ${token}`;
+        }
+        if (body && !isFormData) {
+            headers['Content-Type'] = 'application/json';
+        }
+
+        const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+            method,
+            headers,
+            body: body ? (isFormData ? body : JSON.stringify(body)) : undefined
         });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Error al registrar cuenta.');
+
+        const data = response.status === 204 ? {} : await response.json().catch(() => ({}));
+        if (!response.ok) {
+            throw new Error(data.error || data.message || `Error HTTP ${response.status}`);
+        }
         return data;
     },
 
-    async login({ email, password }) {
-        const response = await fetch(`${API_BASE_URL}/auth/login`, {
+    async register({ email, username, password, confirmPassword }) {
+        return this._request('/auth/register', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password })
+            body: { email, username, password, confirmPassword }
         });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Error al iniciar sesión.');
+    },
+
+    async login({ email, password }) {
+        const data = await this._request('/auth/login', {
+            method: 'POST',
+            body: { email, password }
+        });
         this.saveSession(data);
         return data;
     },
 
+    // --- BLOG POSTS ---
     async getPosts(page = 1, limit = 5, sort = 'recent', tag = '', title = '') {
         try {
             const params = new URLSearchParams({
@@ -115,29 +143,126 @@ const DevlogAPI = {
     },
 
     async createPost(postData) {
-        const token = this.getToken();
-        const response = await fetch(`${API_BASE_URL}/posts`, {
+        return this._request('/posts', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-            },
-            body: JSON.stringify(postData)
+            body: postData
         });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || data.message || 'Error al guardar el post');
-        return data;
     },
 
     async deletePost(id) {
-        const token = this.getToken();
-        const response = await fetch(`${API_BASE_URL}/posts/${id}`, {
-            method: 'DELETE',
-            headers: {
-                ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-            }
+        try {
+            await this._request(`/posts/${id}`, { method: 'DELETE' });
+            return true;
+        } catch {
+            return false;
+        }
+    },
+
+    // --- LANDING PAGE CMS ---
+    async getLandingData() {
+        return this._request('/landing');
+    },
+
+    async updateProfile(formData) {
+        return this._request('/landing/profile', {
+            method: 'PUT',
+            body: formData,
+            isFormData: true
         });
-        if (response.status === 204 || response.ok) return true;
-        return false;
+    },
+
+    async updateSectionDescription(sectionKey, descripcion) {
+        return this._request(`/landing/sections/${encodeURIComponent(sectionKey)}`, {
+            method: 'PUT',
+            body: { descripcion }
+        });
+    },
+
+    async createTechnology(formData) {
+        return this._request('/landing/technologies', {
+            method: 'POST',
+            body: formData,
+            isFormData: true
+        });
+    },
+
+    async updateTechnology(id, formData) {
+        return this._request(`/landing/technologies/${id}`, {
+            method: 'PUT',
+            body: formData,
+            isFormData: true
+        });
+    },
+
+    async deleteTechnology(id) {
+        return this._request(`/landing/technologies/${id}`, {
+            method: 'DELETE'
+        });
+    },
+
+    async createProject(formData) {
+        return this._request('/landing/projects', {
+            method: 'POST',
+            body: formData,
+            isFormData: true
+        });
+    },
+
+    async updateProject(id, formData) {
+        return this._request(`/landing/projects/${id}`, {
+            method: 'PUT',
+            body: formData,
+            isFormData: true
+        });
+    },
+
+    async deleteProject(id) {
+        return this._request(`/landing/projects/${id}`, {
+            method: 'DELETE'
+        });
+    },
+
+    async createCertificate(formData) {
+        return this._request('/landing/certificates', {
+            method: 'POST',
+            body: formData,
+            isFormData: true
+        });
+    },
+
+    async updateCertificate(id, formData) {
+        return this._request(`/landing/certificates/${id}`, {
+            method: 'PUT',
+            body: formData,
+            isFormData: true
+        });
+    },
+
+    async deleteCertificate(id) {
+        return this._request(`/landing/certificates/${id}`, {
+            method: 'DELETE'
+        });
+    },
+
+    async createContact(formData) {
+        return this._request('/landing/contacts', {
+            method: 'POST',
+            body: formData,
+            isFormData: true
+        });
+    },
+
+    async updateContact(id, formData) {
+        return this._request(`/landing/contacts/${id}`, {
+            method: 'PUT',
+            body: formData,
+            isFormData: true
+        });
+    },
+
+    async deleteContact(id) {
+        return this._request(`/landing/contacts/${id}`, {
+            method: 'DELETE'
+        });
     }
 };

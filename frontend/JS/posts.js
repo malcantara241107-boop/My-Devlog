@@ -21,6 +21,11 @@ function actualizarVisibilidadPorRol() {
     }
 
     const user = DevlogAPI.getUser();
+    const navLogin = document.getElementById("nav-login");
+    const navSignin = document.getElementById("nav-signin");
+    if (navLogin) navLogin.style.display = user ? "none" : "inline";
+    if (navSignin) navSignin.style.display = user ? "none" : "inline";
+
     if (btnLogout) {
         btnLogout.style.display = user ? "inline-flex" : "none";
         btnLogout.onclick = () => {

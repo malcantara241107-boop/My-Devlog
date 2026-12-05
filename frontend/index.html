@@ -16,38 +16,32 @@
 </head>
 
 <body>
-   
+
     <div class="background-stack" aria-hidden="true">
-        <!--
-        <div class="background-panel" style="background-image: url('Media/Img/img.background1.png');"></div>
-        <div class="background-panel" style="background-image: url('Media/Img/img.background2.png');"></div>
-        <div class="background-panel" style="background-image: url('Media/Img/img.background3.png');"></div>
-        <div class="background-panel" style="background-image: url('Media/Img/img.background4.png');"></div>
-        <div class="background-panel" style="background-image: url('Media/Img/img.background5.png');"></div>
-        <div class="background-panel" style="background-image: url('Media/Img/img.background6.png');"></div>
-        -->
+        <img src="Media/Img/imgs/img.background1.png" alt="">
+        <img src="Media/Img/imgs/img.background2.png" alt="">
+        <img src="Media/Img/imgs/img.background3.png" alt="">
+        <img src="Media/Img/imgs/img.background4.png" alt="">
+        <img src="Media/Img/imgs/img.background5.png" alt="">
+        <img src="Media/Img/imgs/img.background6.png" alt="">
     </div>
 
     <!-- HEADER GLOBAL: queda fuera del app-wrapper -->
     <header class="main-header">
         <div class="header-content">
             <div class="brand" id="brand-version">Devlog vN/A</div>
-            <!-- OLD 
-            <span class="header-title txtRule-3dot">Devlog</span>
-            <span class="header-version">v0.1</span>
-            -->
         </div>
         <nav class="main-nav">
             <a href="#sobre-mi" class="nav-link active">SOBRE MI</a>
             <a href="#tecnologias" class="nav-link">TECNOLOGIAS</a>
             <a href="#proyectos" class="nav-link">PROYECTOS</a>
             <a href="#certificados" class="nav-link">CERTIFICADOS</a>
+            <a href="#contacto" class="nav-link">CONTACTO</a>
             <a style="color: var(--color-blue-highlight);" href="Paginas/posts.html" class="nav-link">BLOG</a>
-            <!--
-            <a href="../index.html" class="nav-icon-home">
-                <img src="../Media/Img/icon.home.png" alt="Inicio">
-            </a>
-            -->
+            <a href="Paginas/login.html?next=landing" id="nav-login" class="nav-link">LOGIN</a>
+            <a href="Paginas/signin.html" id="nav-signin" class="nav-link">SIGN IN</a>
+            <span id="nav-user-badge" class="nav-user-badge" style="display:none;"></span>
+            <button type="button" id="btn-logout" class="btn-red" style="display:none; padding:4px 10px; font-size:12px;">Salir</button>
         </nav>
         <div class="header-actions">
             <a class="header-icon" href="mailto:malcantara.241107@gmail.com" aria-label="Enviar correo">
@@ -63,33 +57,27 @@
              ===================================================== -->
         <section id="sobre-mi" class="section about-section">
             <div class="sub-header2">
-                <h1>Emiliano Maza Alcantara</h1>
-                <h2>Desarollador (en progreso) de Software</h2>
+                <h1 id="profile-name">Cargando...</h1>
+                <h2 id="profile-title"></h2>
                 <div class="diamond-line" aria-hidden="true"></div>
             </div>
 
-            <div class="section-heading">
-                <h2>SOBRE MÍ</h2>
+            <div class="section-heading section-heading-row">
+                <div>
+                    <h2>SOBRE MÍ</h2>
+                </div>
+                <div id="admin-profile-actions" class="admin-actions"></div>
             </div>
 
             <div class="about-content">
                 <div class="about-copy">
-                    <p class="about-description">
-                        Soy un estudiante de la Universidad Politecnica de Chiapas, actualmente cursando la carrera
-                        de Ingeniería en Tecnologías de la Información y Comunicaciones. Me apasiona el desarrollo 
-                        de software y la creación de soluciones innovadoras. Me especializo mas en HTML y CSS, pero
-                        también cuento con experiencia en JavaScript, Kotlin y Java. Mi objetivo es seguir creciendo 
-                        como desarrollador y contribuir a proyectos que tengan un impacto positivo en la sociedad.
-
-                    </p>
-
-                    <p class="about-date">- Escrito el 06/10/2026</p>
+                    <p id="profile-description" class="about-description"></p>
+                    <p id="profile-date" class="about-date"></p>
                 </div>
 
                 <div class="profile-frame">
-                    <!-- img.frame-pixel.png es el marco solicitado -->
                     <img class="frame-image" src="Media/Img/icons/icon.frame-pixel.png" alt="" aria-hidden="true">
-                    <img class="profile-image" src="Media/Img/imgs/img.pfp.jpeg" alt="Fotografía del desarrollador">
+                    <img id="profile-image" class="profile-image" src="Media/Img/imgs/img.pfp.jpeg" alt="Fotografía del desarrollador">
                 </div>
             </div>
         </section>
@@ -99,100 +87,15 @@
              ===================================================== -->
         <section id="tecnologias" class="section">
             <div class="section-heading">
-                <h2>TECNOLOGÍAS Y HABILIDADES</h2>
+                <div class="section-heading-row">
+                    <h2>TECNOLOGÍAS Y HABILIDADES</h2>
+                    <div id="admin-tech-actions" class="admin-actions"></div>
+                </div>
                 <div class="section-line"></div>
-                <p>
-                    Herramientas que utilizo para diseñar, desarrollar y llevar ideas a la práctica.
-                    Los niveles de experiencia se representan mediante la barrita de colores.
-                </p>
+                <p id="section-desc-technologies"></p>
             </div>
 
-            <div class="technology-grid">
-                <!-- El progreso se modifica exclusivamente con --level -->
-                <article class="technology-card" style="--level: 80%;">
-                    <div class="profile-frame">
-                        <img class="frame-image" src="Media/Img/icons/icon.frame-pixel.png" alt="" aria-hidden="true">
-                        <img class="profile-image" src="Media/Img/icons/icon.html.png" alt="HTML 5">
-                    </div>
-                    <h3>HTML 5</h3>
-                    <p>Estructura web semántica</p>
-                    <div class="level-bar" aria-label="Nivel 80%">
-                        <span></span>
-                    </div>
-                </article>
-
-                <article class="technology-card" style="--level: 80%;">
-                    <div class="profile-frame">
-                        <img class="frame-image" src="Media/Img/icons/icon.frame-pixel.png" alt="" aria-hidden="true">
-                        <img class="profile-image" src="Media/Img/icons/icon.css.png" alt="CSS3">
-                    </div>
-                    <h3>CSS3</h3>
-                    <p>Diseño adaptable y animación</p>
-                    <div class="level-bar" aria-label="Nivel 80%">
-                        <span></span>
-                    </div>
-                </article>
-
-                <article class="technology-card" style="--level: 40%;">
-                    <div class="profile-frame">
-                        <img class="frame-image" src="Media/Img/icons/icon.frame-pixel.png" alt="" aria-hidden="true">
-                        <img class="profile-image" src="Media/Img/icons/icon.javascript.png" alt="JavaScript">
-                    </div>
-                    <h3>JAVA SCRIPT</h3>
-                    <p>Interactividad en la web</p>
-                    <div class="level-bar" aria-label="Nivel 40%">
-                        <span></span>
-                    </div>
-                </article>
-
-                <article class="technology-card" style="--level: 10%;">
-                    <div class="profile-frame">
-                        <img class="frame-image" src="Media/Img/icons/icon.frame-pixel.png" alt="" aria-hidden="true">
-                        <img class="profile-image" src="Media/Img/icons/icon.kotlin.png" alt="Kotlin">
-                    </div>
-                    <h3>KOTLIN</h3>
-                    <p>Desarrollo de aplicaciones</p>
-                    <div class="level-bar" aria-label="Nivel 10%">
-                        <span></span>
-                    </div>
-                </article>
-
-                <article class="technology-card" style="--level: 30%;">
-                    <div class="profile-frame">
-                        <img class="frame-image" src="Media/Img/icons/icon.frame-pixel.png" alt="" aria-hidden="true">
-                        <img class="profile-image" src="Media/Img/icons/icon.java.png" alt="Java">
-                    </div>
-                    <h3>JAVA</h3>
-                    <p>Programación orientada a objetos</p>
-                    <div class="level-bar" aria-label="Nivel 30%">
-                        <span></span>
-                    </div>
-                </article>
-
-                <article class="technology-card" style="--level: 50%;">
-                    <div class="profile-frame">
-                        <img class="frame-image" src="Media/Img/icons/icon.frame-pixel.png" alt="" aria-hidden="true">
-                        <img class="profile-image" src="Media/Img/icons/icon.github.png" alt="GitHub">
-                    </div>
-                    <h3>GITHUB</h3>
-                    <p>Control de versiones</p>
-                    <div class="level-bar" aria-label="Nivel 50%">
-                        <span></span>
-                    </div>
-                </article>
-
-                <article class="technology-card" style="--level: 60%;">
-                    <div class="profile-frame">
-                        <img class="frame-image" src="Media/Img/icons/icon.frame-pixel.png" alt="" aria-hidden="true">
-                        <img class="profile-image" src="Media/Img/icons/icon.sql.png" alt="SQL">
-                    </div>
-                    <h3>SQL</h3>
-                    <p>Consultas y bases de datos</p>
-                    <div class="level-bar" aria-label="Nivel 60%">
-                        <span></span>
-                    </div>
-                </article>
-            </div>
+            <div id="technology-grid" class="technology-grid"></div>
         </section>
 
         <!-- =====================================================
@@ -200,113 +103,15 @@
              ===================================================== -->
         <section id="proyectos" class="section">
             <div class="section-heading">
-                <h2>PROYECTOS DESTACADOS</h2>
+                <div class="section-heading-row">
+                    <h2>PROYECTOS DESTACADOS</h2>
+                    <div id="admin-project-actions" class="admin-actions"></div>
+                </div>
                 <div class="section-line"></div>
-                <p>
-                    Una selección de proyectos personales y académicos en los que he convertido
-                    conceptos en soluciones.
-                </p>
+                <p id="section-desc-projects"></p>
             </div>
 
-            <div class="projects-grid">
-
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="Media/Img/imgs/img.progress-bar.png" alt="Vista previa del proyecto Distribucion">
-                    </div>
-
-                    <div class="project-body">
-                        <div class="project-meta">
-                            <span>APLICACION ANDROID</span>
-                            <time datetime="2026-10">Octubre 2026</time>
-                        </div>
-
-                        <h3>ProgressBar</h3>
-
-                        <p>
-                            Aplicación móvil para crear y personalizar barras de progreso. 
-                            Incluye ajustes configurables, validación de límites y opciones 
-                            visuales adaptables.
-                        </p>
-
-                        <div class="tag-list">
-                            <span class="tag">Kotlin</span>
-                            <span class="tag">Jetpack Compose</span>
-                            <span class="tag">Android Studio</span>
-                        </div>
-
-                        <div class="project-footer">
-                            <span>PROYECTO ACADÉMICO</span>
-                            <a href="https://github.com/malcantara241107-boop/ProgressBarCompose" class="project-link">Ver Proyecto →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="Media/Img/imgs/img.critlight.png" alt="Vista previa del proyecto Distribucion">
-                    </div>
-
-                    <div class="project-body">
-                        <div class="project-meta">
-                            <span>PAGINA WEB</span>
-                            <time datetime="2026-10">Julio 2026</time>
-                        </div>
-
-                        <h3>CritLight</h3>
-
-                        <p>
-                            Sitio web de Feedback Artistico para publicar dibujos 
-                            y recibir retroalimentación entre artistas.
-                        </p>
-
-                        <div class="tag-list">
-                            <span class="tag">HTML5</span>
-                            <span class="tag">CSS</span>
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">Javalin8</span>
-                            <span class="tag">SQL</span>
-                        </div>
-
-                        <div class="project-footer">
-                            <span>PROYECTO ACADÉMICO</span>
-                            <a href="https://github.com/EduEmilianoMA/CritLight" class="project-link">Ver Proyecto →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="Media/Img/imgs/img.distributioner.png" alt="Vista previa del proyecto Distribucion">
-                    </div>
-
-                    <div class="project-body">
-                        <div class="project-meta">
-                            <span>PROYECTO WEB</span>
-                            <time datetime="2026-10">Abril 2026</time>
-                        </div>
-
-                        <h3>Distributioner</h3>
-
-                        <p>
-                            Distributioner es una aplicación web interactiva con Streamlit que permite a ingenieros y analistas realizar un ciclo completo de análisis de datos: 
-                            desde la carga y limpieza hasta la interferencia estadística potenciada por Inteligencia Artificial.
-                        </p>
-
-                        <div class="tag-list">
-                            <span class="tag">Python</span>
-                            <span class="tag">Streamlit</span>
-                            <span class="tag">Pandas</span>
-                        </div>
-
-                        <div class="project-footer">
-                            <span>PROYECTO ACADÉMICO</span>
-                            <a href="https://github.com/EduEmilianoMA/Distributioner" class="project-link">Ver Proyecto →</a>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
+            <div id="projects-grid" class="projects-grid"></div>
         </section>
 
         <!-- =====================================================
@@ -314,103 +119,36 @@
              ===================================================== -->
         <section id="certificados" class="section certificates-section">
             <div class="section-heading">
-                <h2>CERTIFICADOS Y LOGROS</h2>
+                <div class="section-heading-row">
+                    <h2>CERTIFICADOS Y LOGROS</h2>
+                    <div id="admin-cert-actions" class="admin-actions"></div>
+                </div>
                 <div class="section-line"></div>
-                <p>
-                    Insignias y constancias que respaldan el aprendizaje.
-                    Selecciona una tarjeta para ver su evidencia.
-                </p>
+                <p id="section-desc-certificates"></p>
             </div>
 
-            <div class="certificates-grid">
-
-                <button class="certificate-card"
-                        type="button"
-                        data-certificate="Media/Docs/CloudFoundations.png"
-                        aria-label="Ver evidencia del certificado">
-                    <div class="certificate-image">
-                        <img src="Media/Docs/CloudFoundations.png" alt="Insignia del certificado">
-                    </div>
-
-                    <div class="certificate-body">
-                        <span class="certificate-date">23 de Noviembre 2025</span>
-                        <h3>Cloud Foundations</h3>
-                        <p>Earners of this badge have taken the AWS Academy Cloud Foundations course.</p>
-                    </div>
-                </button>
-
-                <button class="certificate-card"
-                        type="button"
-                        data-certificate="Media/Docs/NetworkingBasics.png"
-                        aria-label="Ver evidencia del certificado">
-                    <div class="certificate-image">
-                        <img src="Media/Docs/NetworkingBasics.png" alt="Insignia del certificado">
-                    </div>
-
-                    <div class="certificate-body">
-                        <span class="certificate-date">26 de Octubre 2025</span>
-                        <h3>Cisco Networking Basics</h3>
-                        <p>Cisco verifies the earner of this badge successfully completed the Networking 
-                            Basics course and achieved this student level credential. Earner 
-                            has knowledge of the types of networks, how they work, how devices 
-                            send and receive data, the types of network cabling, how IP 
-                            addresses find information on the Internet, how transport and 
-                            applications operate, and has practiced building a home wireless 
-                            network. Participated in up to 13 Cisco Packet Tracer activities.</p>
-                    </div>
-                </button>
-
-                <button class="certificate-card"
-                        type="button"
-                        data-certificate="Media/Docs/OperatingSystemsBasics.png"
-                        aria-label="Ver evidencia del certificado">
-                    <div class="certificate-image">
-                        <img src="Media/Docs/OperatingSystemsBasics.png" alt="Insignia del certificado">
-                    </div>
-
-                    <div class="certificate-body">
-                        <span class="certificate-date">16 Febrero 2026</span>
-                        <h3>Operating Systems Basics</h3>
-                        <p>Cisco verifies the earner of this badge successfully completed 
-                            the Operating Systems Basics course and achieved this student 
-                            level credential. Earner has fundamental knowledge of operating 
-                            systems by covering the basic concepts and skills needed to 
-                            explain the purpose and characteristics of operating systems, 
-                            implement basic operating system security, and explain how to 
-                            configure mobile device network connectivity and email.</p>
-                    </div>
-                </button>
-
-                <button class="certificate-card"
-                        type="button"
-                        data-certificate="Media/Docs/OperatingSystemsSupport.png"
-                        aria-label="Ver evidencia del certificado">
-                    <div class="certificate-image">
-                        <img src="Media/Docs/OperatingSystemsSupport.png" alt="Insignia del certificado">
-                    </div>
-
-                    <div class="certificate-body">
-                        <span class="certificate-date">22 Marzo 2026</span>
-                        <h3>Operating Systems Support</h3>
-                        <p>Cisco verifies the earner of this badge has successfully 
-                            completed the Operating Systems Support course, 
-                            demonstrating proficiency in troubleshooting and resolving 
-                            issues across Windows, macOS, and mobile operating systems. 
-                            The holder of this credential has foundational knowledge in 
-                            virtualization and cloud computing concepts, preparing them 
-                            for entry-level roles in IT support. Through lectures and 
-                            hands-on exercises, the holder has developed technical and 
-                            customer service skills.</p>
-                    </div>
-                </button>
-
-            </div>
+            <div id="certificates-grid" class="certificates-grid"></div>
         </section>
+
+        <!-- =====================================================
+             5. FOOTER DE CONTACTO
+             ===================================================== -->
+        <footer id="contacto" class="section contact-footer">
+            <div class="section-heading">
+                <div class="section-heading-row">
+                    <h2>CONTACTO</h2>
+                    <div id="admin-contact-actions" class="admin-actions"></div>
+                </div>
+                <div class="section-line"></div>
+            </div>
+
+            <div id="contacts-grid" class="contacts-grid"></div>
+        </footer>
 
     </main>
 
     <!-- =========================================================
-         MODAL DE EVIDENCIA DE CERTIFICADO
+         MODAL DE EVIDENCIA DE CERTIFICADO (PDF / Imagen)
          ========================================================= -->
     <div id="certificate-modal" class="modal" aria-hidden="true">
         <div class="modal-backdrop" data-close-modal></div>
@@ -420,12 +158,39 @@
 
             <h2 id="modal-title">EVIDENCIA DEL CERTIFICADO</h2>
 
+            <div class="modal-pdf-actions">
+                <a id="certificate-pdf-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-clear" style="font-size:13px; padding:6px 12px;">
+                    Abrir PDF en nueva pestaña →
+                </a>
+            </div>
+
             <div class="modal-image-wrapper">
-                <img id="certificate-proof" src="" alt="Evidencia del certificado">
+                <iframe id="certificate-pdf-frame" title="Documento PDF del certificado" style="display:none;"></iframe>
+                <img id="certificate-proof" src="" alt="Evidencia del certificado" style="display:none;">
             </div>
         </div>
     </div>
 
+    <!-- =========================================================
+         MODAL DE ADMINISTRACIÓN (Solo rol administrador)
+         ========================================================= -->
+    <div id="admin-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-admin-modal></div>
+
+        <div class="modal-dialog admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+            <button class="modal-close" type="button" aria-label="Cerrar" data-close-admin-modal>×</button>
+            <h2 id="admin-modal-title">ADMINISTRAR</h2>
+
+            <form id="admin-form" class="admin-form" novalidate>
+                <div id="admin-form-fields"></div>
+                <p id="admin-form-error" class="admin-form-error"></p>
+                <div class="admin-form-footer">
+                    <button type="button" class="btn-red" data-close-admin-modal>Cancelar</button>
+                    <button type="submit" id="admin-form-submit" class="btn-clear">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
 </body>
 </html>

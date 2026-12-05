@@ -8,7 +8,9 @@ document.getElementById("login-form").addEventListener("submit", async (e) => {
 
     try {
         await DevlogAPI.login({ email, password });
-        window.location.href = "posts.html";
+        const params = new URLSearchParams(window.location.search);
+        const next = params.get("next");
+        window.location.href = next === "landing" ? "../index.html" : "posts.html";
     } catch (err) {
         errorEl.textContent = err.message;
     }

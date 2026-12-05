@@ -176,6 +176,16 @@ a {
     transform: translateY(-1px);
 }
 
+.nav-user-badge {
+    font-family: var(--font-text);
+    font-size: 13px;
+    color: var(--color-blue-highlight);
+    border: 1px solid #141414;
+    background: #222222;
+    padding: 3px 8px;
+    white-space: nowrap;
+}
+
 .header-actions {
     display: flex;
     align-items: center;

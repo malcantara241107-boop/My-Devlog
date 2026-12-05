@@ -1,15 +1,18 @@
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const postRoutes = require('./routes/postRoutes');
 const authRoutes = require('./routes/authRoutes');
+const landingRoutes = require('./routes/landingRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const APP_VERSION = "0.3.2"; // Versión dinámica para el header
+const APP_VERSION = "0.4.1"; // Versión dinámica para el header
 
 // Middlewares
 app.use(cors());
 app.use(express.json());
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // --- RUTAS DE LA API ---
 
@@ -23,6 +26,9 @@ app.use('/api/v1', postRoutes);
 
 // 3. Rutas del módulo de Autenticación (Controller -> Service)
 app.use('/api/v1', authRoutes);
+
+// 4. Rutas del módulo de Landing Page (Controller -> Service -> Repository -> Model)
+app.use('/api/v1', landingRoutes);
 
 
 // Ruta raíz de bienvenida
